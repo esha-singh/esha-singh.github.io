@@ -664,6 +664,133 @@ h2.year {
   color: var(--ink-soft);
 }
 
+/* ── PERSONAL PAGE ── */
+.personal-page { padding-top: 56px; padding-bottom: 24px; }
+.life-grid {
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.life-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0 26px 24px;
+  overflow: hidden;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.life-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+.life-card p { font-size: 1rem; color: var(--ink-soft); margin-bottom: 10px; }
+.life-card p:last-child { margin-bottom: 0; }
+h2.life-title { font-size: 1.55rem; margin: 6px 0 10px; display: block; }
+h2.life-title::after { display: none; }
+
+/* coffee: a growing list of favorite cafés and roasters */
+.coffee-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.coffee-list:empty { display: none; }
+.coffee-list:not(:empty) ~ .coffee-empty { display: none; }
+.coffee-list li {
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.coffee-shops { line-height: 1.5; }
+.coffee-sep { color: var(--muted); }
+.coffee-name { font-weight: 600; color: var(--ink); }
+.coffee-name:hover { color: var(--accent); }
+.coffee-city { font-size: .85rem; font-weight: 600; color: var(--teal); }
+.coffee-note { font-size: .88rem; color: var(--muted); }
+.coffee-empty { font-style: italic; color: var(--muted) !important; }
+
+/* full-width "chat with me" note under the cards */
+.chat-note {
+  max-width: 1000px;
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+.chat-note p { flex: 1; font-size: 1rem; color: var(--ink-soft); margin: 0; }
+.chat-note p strong { color: var(--ink); }
+.chat-note-icon { flex-shrink: 0; color: var(--accent); display: flex; }
+.chat-note-icon svg { width: 28px; height: 28px; }
+.chat-note .life-btn { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .chat-note { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+.life-btn {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 8px;
+  font-size: .92rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  transition: background .18s ease, transform .18s ease;
+}
+.life-btn:hover { color: #fff; background: var(--accent-dk); text-decoration: none; transform: translateY(-1px); }
+:root[data-theme="dark"] .life-btn, :root[data-theme="dark"] .life-btn:hover { color: var(--bg); }
+
+/* floating thumbnails: decorative tiles that drift gently above each card */
+.float-stage {
+  position: relative;
+  height: 150px;
+  margin: 0 -26px 8px;
+  background:
+    radial-gradient(circle at 18% 30%, var(--accent-soft), transparent 55%),
+    radial-gradient(circle at 82% 70%, var(--teal-soft), transparent 55%);
+  border-bottom: 1px solid var(--border);
+}
+.float-tile {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(74,55,30,.12);
+  color: var(--accent);
+  overflow: hidden;
+  animation: floaty 6s ease-in-out infinite;
+}
+.float-tile svg { width: 32px; height: 32px; }
+.float-tile img { width: 100%; height: 100%; object-fit: cover; }
+.float-tile.t1 { left: 9%;  top: 26px; transform: rotate(-6deg); animation-delay: 0s; }
+.float-tile.t2 { left: 33%; top: 62px; width: 56px; height: 56px; color: var(--teal); animation-delay: -1.5s; animation-duration: 7s; }
+.float-tile.t3 { left: 57%; top: 20px; transform: rotate(5deg); animation-delay: -3s; }
+.float-tile.t4 { left: 79%; top: 58px; width: 54px; height: 54px; color: var(--teal); animation-delay: -4.5s; animation-duration: 6.5s; }
+.float-tile.t2 svg, .float-tile.t4 svg { width: 28px; height: 28px; }
+@keyframes floaty {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 -10px; rotate: 3deg; }
+}
+.life-card:hover .float-tile { animation-duration: 3s; }
+@media (prefers-reduced-motion: reduce) { .float-tile { animation: none; } }
+@media (max-width: 760px) {
+  .life-grid { grid-template-columns: 1fr; }
+  .personal-page { padding-top: 36px; }
+}
+
 /* ── FOOTER ── */
 footer {
   text-align: center;
