@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stylesheet.css?v=23">
+  <link rel="stylesheet" href="stylesheet.css?v=27">
 </head>
 <body>
 
@@ -80,15 +80,11 @@
       <h2>News</h2>
       <div class="news-item">
         <span class="news-date">Dec 2026</span>
-        <span><a href="#paper-steer">Learning Where to Steer Noise</a>: Efficient Offline Multi-Objective Optimization with Generative Models, accepted at <strong>ICLR 2027</strong>!</span>
+        <span><a href="#paper-steer">Learning Where to Steer Noise</a> accepted at <strong>ICLR 2027</strong>!</span>
       </div>
       <div class="news-item">
         <span class="news-date">Nov 2026</span>
         <span>Attending <a href="https://aiinstitutes.org/event/save-the-date-sail-2026/">SAIL 2026</a> in San Diego!</span>
-      </div>
-      <div class="news-item">
-        <span class="news-date">Sep 2026</span>
-        <span>New preprint: <a href="#paper-steer">Learning Where to Steer Noise</a>.</span>
       </div>
       <div class="news-item">
         <span class="news-date">Jul 2026</span>
@@ -118,7 +114,7 @@
           <h3>Generative models &amp; test-time steering</h3>
           <p>Generative modeling for multimodal audio and video, and efficient reasoning.</p>
           <div class="chips">
-            <a class="chip" href="#paper-steer">Learning Where to Steer Noise <span>ICLR 2027</span></a>
+            <a class="chip" href="#paper-steer">Learning to Steer <span>ICLR 2027</span></a>
             <a class="chip" href="#paper-ambient">AmbientNova</a>
           </div>
         </div>
@@ -127,7 +123,7 @@
           <p>Finding Pareto-optimal trade-offs at scale, with orders-of-magnitude better sample efficiency.</p>
           <div class="chips">
             <a class="chip" href="#paper-dnl">Divide and Learn <span>ICML 2026</span></a>
-            <a class="chip" href="#paper-steer">Learning Where to Steer Noise <span>ICLR 2027</span></a>
+            <a class="chip" href="#paper-steer">Learning to Steer <span>ICLR 2027</span></a>
           </div>
         </div>
         <div class="topic">
@@ -152,21 +148,7 @@
     <!-- ══════ PUBLICATIONS ══════ -->
     <section id="publications">
       <h2>Selected Publications</h2>
-      <p class="pub-legend"><sup>*</sup>Equal contribution</p>
-
-      <div class="paper" id="paper-dnl">
-        <div class="paper-thumb"><video class="thumb-video" poster="images/dnl-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Divide and Learn building a Pareto front on a bi-objective TSP">
-          <source src="images/dnl-thumb.webm" type="video/webm">
-          <source src="images/dnl-thumb.mp4" type="video/mp4">
-        </video></div>
-        <div class="paper-info">
-          <div class="paper-title"><a href="https://proceedings.mlr.press/v306/singh26h.html">Divide and Learn: Multi-Objective Combinatorial Optimization at Scale</a></div>
-          <div class="paper-authors"><strong>Esha Singh</strong>, Dongxia Wu, Chien-Yi Yang, Tajana Rosing, <a href="https://roseyu.com/">Rose Yu</a>, <a href="https://sites.google.com/view/yianma/home">Yi-An Ma</a></div>
-          <div class="paper-venue">ICML 2026</div>
-          <div class="paper-links"><a href="https://proceedings.mlr.press/v306/singh26h.html">Paper</a> <a href="https://arxiv.org/abs/2602.11346">arXiv</a> <a href="https://icml.cc/virtual/2026/poster/63830">ICML</a> <a href="https://esha-singh.github.io/divide-n-learn/">Blog</a> <a href="https://github.com/Rose-STL-Lab/divide-n-learn">Code</a> <a href="https://icml.cc/media/PosterPDFs/ICML%202026/63830.png?t=1782858502.3288946">Poster</a></div>
-          <p class="paper-desc">Reformulates multi-objective combinatorial optimization as online learning over decomposed decision spaces, achieving 80–98% of specialized solvers with two to three orders of magnitude improvement in sample and computational efficiency.</p>
-        </div>
-      </div>
+      <p class="pub-legend"><strong><sup>*</sup>Equal contribution</strong></p>
 
       <div class="paper" id="paper-steer">
         <div class="paper-thumb"><video class="thumb-video" poster="images/steer-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Active-Subspace Noise Steering: noise is displaced once along a learned direction, and the same flow carries the designs toward the Pareto front">
@@ -179,6 +161,20 @@
           <div class="paper-venue">ICLR 2027</div>
           <div class="paper-links"><a href="https://arxiv.org/abs/2609.38920">Paper</a> <a href="learning-where-to-steer/">Blog</a> <a href="https://github.com/yuan-lu-bryan/learning-where-to-steer">Code</a></div>
           <p class="paper-desc">Steers only the initial noise of a generative model toward the Pareto front, using a few sensitive directions estimated once per task with a Recursive Feature Machine. Outranks the best prior generative method at a fraction of its sampling cost.</p>
+        </div>
+      </div>
+
+      <div class="paper" id="paper-dnl">
+        <div class="paper-thumb"><video class="thumb-video" poster="images/dnl-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Divide and Learn building a Pareto front on a bi-objective TSP">
+          <source src="images/dnl-thumb.webm" type="video/webm">
+          <source src="images/dnl-thumb.mp4" type="video/mp4">
+        </video></div>
+        <div class="paper-info">
+          <div class="paper-title"><a href="https://proceedings.mlr.press/v306/singh26h.html">Divide and Learn: Multi-Objective Combinatorial Optimization at Scale</a></div>
+          <div class="paper-authors"><strong>Esha Singh</strong>, Dongxia Wu, Chien-Yi Yang, Tajana Rosing, <a href="https://roseyu.com/">Rose Yu</a>, <a href="https://sites.google.com/view/yianma/home">Yi-An Ma</a></div>
+          <div class="paper-venue">ICML 2026</div>
+          <div class="paper-links"><a href="https://proceedings.mlr.press/v306/singh26h.html">Paper</a> <a href="https://arxiv.org/abs/2602.11346">arXiv</a> <a href="https://icml.cc/virtual/2026/poster/63830">ICML</a> <a href="https://esha-singh.github.io/divide-n-learn/">Blog</a> <a href="https://github.com/Rose-STL-Lab/divide-n-learn">Code</a> <a href="https://icml.cc/media/PosterPDFs/ICML%202026/63830.png?t=1782858502.3288946">Poster</a></div>
+          <p class="paper-desc">Reformulates multi-objective combinatorial optimization as online learning over decomposed decision spaces, achieving 80–98% of specialized solvers with two to three orders of magnitude improvement in sample and computational efficiency.</p>
         </div>
       </div>
 
