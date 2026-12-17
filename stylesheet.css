@@ -229,7 +229,9 @@ h2::after {
   gap: 10px;
 }
 .hero-links a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 7px 18px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -239,6 +241,8 @@ h2::after {
   color: var(--ink);
   transition: all .18s ease;
 }
+.hero-links .ico { width: 15px; height: 15px; flex-shrink: 0; color: var(--accent); transition: color .18s ease; }
+.hero-links a:hover .ico { color: var(--accent-dk); }
 .hero-links a:hover {
   border-color: var(--accent);
   color: var(--accent-dk);
@@ -336,6 +340,22 @@ h2::after {
   color: var(--teal-dk);
   font-weight: 700;
 }
+/* highlight pills that sit next to the venue */
+.badge {
+  display: inline-block;
+  vertical-align: top;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 6px;
+  margin: 1px 0 10px 4px;
+}
+.badge-new { color: #fff; background: var(--accent); }
+.badge-hl { color: var(--accent-dk); background: var(--accent-soft); border: 1px solid var(--accent); padding: 5px 8px; }
+:root[data-theme="dark"] .badge-new { color: var(--bg); }
 .paper-links { margin-bottom: 8px; }
 .paper-links a {
   font-size: .88rem;
@@ -448,6 +468,22 @@ span.chip { cursor: default; }
 a.chip:hover { border-color: var(--accent); text-decoration: none; }
 
 /* ── PUBLICATION EXTRAS ── */
+/* small note right after a section heading's text, before the rule */
+h2 .h2-note {
+  align-self: baseline;
+  margin-left: -6px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+h2 .h2-note sup { font-size: 1.25em; font-weight: 800; color: var(--accent); margin-right: 1px; }
+@media (max-width: 760px) {
+  h2:has(.h2-note) { flex-wrap: wrap; row-gap: 2px; }
+  h2 .h2-note { order: 3; flex-basis: 100%; font-size: .8rem; }
+}
 .pub-legend { font-size: .88rem; color: var(--muted); margin: -12px 0 6px; }
 .pub-legend strong { color: var(--ink-soft); font-weight: 600; }
 .paper { scroll-margin-top: calc(var(--nav-h) + 24px); }
